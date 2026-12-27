@@ -1,0 +1,9 @@
+# never commit secrets or private dumps
+*nonce*
+backup/
+*-backup-*.json
+engine-config*.json
+resource.json
+act*.json
+*.hfw2
+*.EzHex
