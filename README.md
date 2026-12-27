@@ -33,13 +33,18 @@ Both only read. Nothing on the hub is changed.
 
 The steps come from one real setup: hub with firmware 4.15.600, a Harmony Ultimate and an Ultimate One.
 
-## What this cannot do
+## How far can you go without Logitech?
 
-A hub that has been reset and has no account cannot be set up entirely offline with these tools.
-Local editing works on a hub that already belongs to an account. If you want a hub that never needs
-Logitech again, look at [Harmony-NG](https://github.com/Harmony-NG/harmony-ng) (replaces the
-firmware) or [Melodious](https://github.com/schlambos/harmony-hub-control) (runs beside the original
-firmware on a rooted hub). A backup is a good idea before you try either.
+**Your hub still belongs to your account:** very far. Using it, backing it up and changing its configuration all
+work over your own network. For the infrared codes of other devices there is the
+[Logitech Harmony IR archive](https://github.com/pickysysadmin/logitech-harmony-ir-archive), with about 278,000
+devices from Logitech's database. Its codes have the same format the hub uses: for one device we compared, all 80
+were identical to those in our backup. So adding a new device locally should be possible too, but we have
+**not tested** that yet.
+
+**Your hub was reset and has no account:** not with these tools. The original firmware needs Logitech's servers
+once. [Melodious](https://github.com/schlambos/harmony-hub-control) can set up such a hub offline, on a rooted hub,
+and [Harmony-NG](https://github.com/Harmony-NG/harmony-ng) replaces the firmware. Make a backup before you try either.
 
 ## Tools
 
@@ -59,10 +64,17 @@ The interface itself is described in [docs/protocol.md](docs/protocol.md).
 
 ## Related projects
 
+- [Logitech Harmony IR archive](https://github.com/pickysysadmin/logitech-harmony-ir-archive): infrared codes and protocols for about 278,000 devices
 - [Harmony-NG](https://github.com/Harmony-NG/harmony-ng): open firmware for the hub and the touchscreen remotes
 - [Melodious](https://github.com/schlambos/harmony-hub-control): local control on a rooted hub, with apps
 - [harmony-hub-setup](https://github.com/captivus/harmony-hub-setup): brings a reset hub onto your Wi-Fi over Bluetooth
 - [Home Assistant](https://www.home-assistant.io/integrations/harmony/): controls the hub over the same local interface
+
+## Made with AI
+
+This project was made with very heavy use of AI (Claude Code): the analysis, the scripts and the texts. The steps were
+carried out on our own hub, and the pages say what has not been tested. Please check for yourself before you
+change anything, and report mistakes.
 
 ## Legal
 

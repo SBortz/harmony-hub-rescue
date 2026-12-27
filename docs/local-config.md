@@ -38,3 +38,7 @@ set up again, it loads the version stored in your account.
 
 `DeviceList` and `MapList` have addresses of the same form, see [protocol.md](protocol.md). We have
 not tested writing them.
+
+The [Logitech Harmony IR archive](https://github.com/pickysysadmin/logitech-harmony-ir-archive) has codes for about
+278,000 devices, in the same format as the `KeyCode` fields in `DeviceList`. In principle that is what you need to add
+a device without Logitech. If you try it, please tell us how it went.
