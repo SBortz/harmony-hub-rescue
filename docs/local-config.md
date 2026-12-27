@@ -1,9 +1,13 @@
 # Changing the configuration locally
 
-A hub that belongs to an account (`mode: 3`) accepts configuration changes over your own network. We
-renamed an activity this way: the hub's log showed no contact with Logitech while writing, and the hub
-raised its configuration version, which is what makes the remote fetch the change. Reordering and deleting
-use the same list, but we have only tested renaming.
+A hub that belongs to an account (`mode: 3`) accepts configuration changes over your own network. You do not need
+the app, and the change works even if Logitech's servers cannot be reached. We have tested this by renaming an
+activity. Reordering and deleting use the same list, but we have not tested them.
+
+> **The hub passes your change on to Logitech.** If it has internet access, it sends the change to your account by
+> itself, within seconds. In our test the account was modified ten seconds after the local write. An earlier version
+> of this page said that a change stays in the hub, and that was wrong. So do not experiment on a hub whose account
+> matters to you, unless you have cut off its internet access first.
 
 **Back up first:** `tools/hub-backup.mjs HUB_IP ./backup`
 
@@ -28,11 +32,11 @@ To undo it, read again (the tags have changed) and write `act-before.json` with 
 
 Change one thing at a time in the file the hub gave you. Do not build one from scratch.
 
-## Will it stay?
+## What happens afterwards
 
-The hub keeps the change and also puts it in a queue for Logitech. The queue is sent with the next sync,
-for example one started from the app. Without a sync, the change stays only in your hub. If the hub is
-set up again, it loads the version stored in your account.
+The hub uses the change at once, and the remote fetches it. The hub also puts the change in a queue for your account
+and sends it as soon as it can reach Logitech. From the way the queue works, a hub without internet access should send
+it later, in the state the configuration has by then. We have not tested that part.
 
 ## Other parts
 

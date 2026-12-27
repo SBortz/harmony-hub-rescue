@@ -55,7 +55,8 @@ harmony://Remote/<activeRemoteId>/Context
 ```
 
 `proxy.resource?put` takes `uri`, `hetag`, `etag` and `resource`. If the tags are out of date, the hub changes
-nothing and answers `412` with the current tags and content. `hub-resource.mjs read` uses this to get the tags.
+nothing and answers `412` with the current tags and content. After a successful write, the hub sends the change to
+Logitech if it can. `hub-resource.mjs read` uses this to get the tags.
 
 ## Bluetooth
 

@@ -13,7 +13,7 @@ up and set up a hub you own with independently written software. It bypasses no 
 no access to other people's hubs or accounts.
 
 **What the tools talk to.** Only the hub you name, over your own network or Bluetooth. They never
-contact Logitech. The hub itself does, for example when it is set up or synced.
+contact Logitech. The hub itself does, for example when it is set up or synced, or after you changed its configuration.
 
 **Your backup is private.** It contains data about your account and the infrared codes of your
 devices. Keep it for your own use.

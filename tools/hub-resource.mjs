@@ -2,8 +2,8 @@
 // hub-resource.mjs <hub-ip> read  <uri> [out.json]
 // hub-resource.mjs <hub-ip> write <uri> <resource-file> <hetag> <etag>
 //
-// Read or write a single configuration resource LOCALLY on the hub, with no cloud call at all.
-// This is the cloud-free config editor. It uses the hub's proxy.resource?put command: a hub that
+// Read or write a single configuration resource over your own network. This tool
+// only talks to the hub, but the hub sends changes on to your Logitech account when it can. It uses the hub's proxy.resource?put command: a hub that
 // belongs to an account (mode 3) stores the resource itself and raises its config version; the
 // remote then pulls the change over RF. See docs/local-config.md.
 //
@@ -21,8 +21,8 @@
 // Get your ACCOUNT_ID from:  hub-query.sh <hub-ip> 'setup.account?getProvisionInfo'  (field accountId)
 // Common resource URIs: ActivityList, DeviceList, MapList, Settings (see hub-backup.mjs).
 //
-// Needs Node.js 22+. ALWAYS back up first (hub-backup.mjs). A local change is not pushed to the
-// cloud until a setup.sync runs; if you never sync, the change stays purely local.
+// Needs Node.js 22+. ALWAYS back up first (hub-backup.mjs). The hub sends a local
+// change to your Logitech account within seconds if it has internet access.
 
 import fs from 'node:fs';
 

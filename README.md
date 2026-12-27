@@ -36,7 +36,8 @@ The steps come from one real setup: hub with firmware 4.15.600, a Harmony Ultima
 ## How far can you go without Logitech?
 
 **Your hub still belongs to your account:** very far. Using it, backing it up and changing its configuration all
-work over your own network. For the infrared codes of other devices there is the
+work over your own network. If the hub has internet access, it [passes changes on](docs/local-config.md) to your
+Logitech account. For the infrared codes of other devices there is the
 [Logitech Harmony IR archive](https://github.com/pickysysadmin/logitech-harmony-ir-archive), with about 278,000
 devices from Logitech's database. Its codes have the same format the hub uses: for one device we compared, all 80
 were identical to those in our backup. So adding a new device locally should be possible too, but we have
