@@ -1,27 +1,37 @@
 # harmony-hub-rescue
 
-Get a **Logitech Harmony Hub** working again, back it up, and change its configuration over your
+Back up your **Logitech Harmony Hub**, find out what is wrong with it, and get it working again, over your
 own network. For hubs with the original firmware: no rooting, no flashing.
 
 Logitech stopped making Harmony in 2021, and setup still depends on its servers. In December 2026
-they were offline for more than two days. These are the steps and tools that brought a
-real setup back (hub with firmware 4.15.600, a Harmony Ultimate and an Ultimate One), written down so
-that others can do the same.
+they were offline for more than two days. **Make a backup now, while everything works, and do not reset a
+working hub.** After a reset, the original firmware needs Logitech's servers to get your setup back.
+
+## Start here
+
+You need `bash`, `curl`, Python 3.8+ and **Node.js 22+**. Find the IP address of your hub in your router.
+
+```bash
+git clone https://github.com/SBortz/harmony-hub-rescue && cd harmony-hub-rescue
+tools/hub-check.mjs 192.168.1.50              # is everything all right?
+tools/hub-backup.mjs 192.168.1.50 ./backup    # save everything, including the infrared codes
+```
+
+Both only read. Nothing on the hub is changed.
 
 ## What do you need?
 
 | Problem | Go to | Needs Logitech's servers? |
 |---|---|---|
+| You want a backup, including the infrared codes | [docs/backup.md](docs/backup.md) | no |
 | You do not know what is wrong | [docs/basics.md](docs/basics.md) and `hub-check.mjs` | no |
-| You bought a used hub or remote | [docs/basics.md](docs/basics.md) | yes, once |
-| The app cannot attach the hub to your account ("cannot connect to the network", E3600) | [docs/setup.md](docs/setup.md) | yes, once |
-| The hub works and you want a backup, including the infrared codes | [docs/backup.md](docs/backup.md) | no |
-| Rename, reorder or delete activities without the app | [docs/local-config.md](docs/local-config.md) | no |
 | The remote shows old activities or does not sync | [docs/remotes.md](docs/remotes.md) | no |
 | Buttons react late or not at all while Logitech's servers are down | [docs/offline.md](docs/offline.md) | no |
+| Rename an activity without the app | [docs/local-config.md](docs/local-config.md) | no |
+| The app cannot attach the hub to your account ("cannot connect to the network", E3600) | [docs/setup.md](docs/setup.md) | yes, once |
+| You bought a used hub or remote | [docs/basics.md](docs/basics.md) | yes, once |
 
-**Make a backup now, while everything works, and do not reset a working hub.** After a reset, the
-original firmware needs Logitech's servers to get your setup back.
+The steps come from one real setup: hub with firmware 4.15.600, a Harmony Ultimate and an Ultimate One.
 
 ## What this cannot do
 
@@ -30,16 +40,6 @@ Local editing works on a hub that already belongs to an account. If you want a h
 Logitech again, look at [Harmony-NG](https://github.com/Harmony-NG/harmony-ng) (replaces the
 firmware) or [Melodious](https://github.com/schlambos/harmony-hub-control) (runs beside the original
 firmware on a rooted hub). A backup is a good idea before you try either.
-
-## Quick start
-
-You need `bash`, `curl`, Python 3.8+ and **Node.js 22+**. Find the IP address of your hub in your router.
-
-```bash
-tools/hub-check.mjs 192.168.1.50                                   # is everything all right?
-tools/hub-config-summary.mjs 192.168.1.50                          # your devices and activities
-tools/hub-backup.mjs 192.168.1.50 ./backup                         # save everything
-```
 
 ## Tools
 
