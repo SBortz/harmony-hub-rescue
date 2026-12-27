@@ -1,8 +1,8 @@
 # Changing the configuration locally
 
 A hub that belongs to an account (`mode: 3`) accepts configuration changes over your own network. You do not need
-the app, and the change works even if Logitech's servers cannot be reached. We have tested this by renaming an
-activity. Reordering and deleting use the same list, but we have not tested them.
+the app. We have tested this by renaming an activity, with Logitech's servers online. The hub saves the change before
+it contacts them, so it should also work when they are down. Reordering and deleting use the same list, but we have not tested them.
 
 > **The hub passes your change on to Logitech.** If it has internet access, it sends the change to your account by
 > itself, within seconds. In our test the account was modified ten seconds after the local write. An earlier version

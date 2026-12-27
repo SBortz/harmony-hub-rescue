@@ -2,9 +2,10 @@
 // hub-resource.mjs <hub-ip> read  <uri> [out.json]
 // hub-resource.mjs <hub-ip> write <uri> <resource-file> <hetag> <etag>
 //
-// Read or write a single configuration resource over your own network. This tool
-// only talks to the hub, but the hub sends changes on to your Logitech account when it can. It uses the hub's proxy.resource?put command: a hub that
-// belongs to an account (mode 3) stores the resource itself and raises its config version; the
+// Read or write a single configuration resource over your own network. This tool only talks to
+// the hub, but the hub sends changes on to your Logitech account when it can.
+//
+// It uses the hub's proxy.resource?put command: a hub that belongs to an account (mode 3) stores the resource itself and raises its config version; the
 // remote then pulls the change over RF. See docs/local-config.md.
 //
 // "read" uses the 412 conflict trick: sending a wrong hetag makes the hub reply 412 WITH the
