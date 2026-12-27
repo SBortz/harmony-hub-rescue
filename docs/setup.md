@@ -22,15 +22,15 @@ The fix is to store the correct address:
 https://svcs.myharmony.com/Discovery/Discovery.svc
 ```
 
-You can see what your hub has stored:
+To see whether your hub is affected:
 
 ```bash
-tools/hub-query.sh HUB_IP 'setup.account?getProvisionInfo'    # field discoveryServer
+tools/hub-check.mjs HUB_IP
 ```
 
 ## What you need
 
-- The hub on your Wi-Fi, answering the command above with `mode: 2`. The app's Wi-Fi step usually works.
+- The hub on your Wi-Fi (2.4 GHz), so that the check above gets an answer. The app's Wi-Fi step usually works.
   If it does not, [harmony-hub-setup](https://github.com/captivus/harmony-hub-setup) can do it.
 - A Linux machine with a Bluetooth adapter near the hub, and root on it.
 - Your own Harmony account. Logitech's servers must be up for step 4.

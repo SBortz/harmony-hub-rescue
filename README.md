@@ -12,6 +12,8 @@ that others can do the same.
 
 | Problem | Go to | Needs Logitech's servers? |
 |---|---|---|
+| You do not know what is wrong | [docs/basics.md](docs/basics.md) and `hub-check.mjs` | no |
+| You bought a used hub or remote | [docs/basics.md](docs/basics.md) | yes, once |
 | The app cannot attach the hub to your account ("cannot connect to the network", E3600) | [docs/setup.md](docs/setup.md) | yes, once |
 | The hub works and you want a backup, including the infrared codes | [docs/backup.md](docs/backup.md) | no |
 | Rename, reorder or delete activities without the app | [docs/local-config.md](docs/local-config.md) | no |
@@ -34,7 +36,7 @@ firmware on a rooted hub). A backup is a good idea before you try either.
 You need `bash`, `curl`, Python 3.8+ and **Node.js 22+**. Find the IP address of your hub in your router.
 
 ```bash
-tools/hub-query.sh 192.168.1.50 'setup.account?getProvisionInfo'   # does it answer? mode 3 = has an account
+tools/hub-check.mjs 192.168.1.50                                   # is everything all right?
 tools/hub-config-summary.mjs 192.168.1.50                          # your devices and activities
 tools/hub-backup.mjs 192.168.1.50 ./backup                         # save everything
 ```
@@ -43,6 +45,7 @@ tools/hub-backup.mjs 192.168.1.50 ./backup                         # save everyt
 
 | Tool | Purpose |
 |---|---|
+| `hub-check.mjs` | check the hub and say what to do next |
 | `hub-query.sh` | send a read command to the hub |
 | `hub-config-summary.mjs` | list devices and activities |
 | `hub-backup.mjs` | save the whole configuration, including infrared codes |
